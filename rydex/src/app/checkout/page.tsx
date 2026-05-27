@@ -63,13 +63,6 @@ function CheckoutPage() {
     } catch { alert("Something went wrong"); }
     finally { setLoading(false); }
   };
-export default function CheckoutPage() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <CheckoutContent />
-    </Suspense>
-  );
-}
   function loadRazorpayScript() {
   return new Promise((resolve) => {
 
@@ -630,5 +623,12 @@ export default function CheckoutPage() {
         </div>
       </div>
     </div>
+  );
+}
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <CheckoutContent />
+    </Suspense>
   );
 }
