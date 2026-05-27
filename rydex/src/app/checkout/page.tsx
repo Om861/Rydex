@@ -1,5 +1,5 @@
 "use client";
-
+import { Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MapPin, Navigation, ShieldCheck,
@@ -7,6 +7,7 @@ import {
   XCircle, Clock, CreditCard, Banknote,
   ArrowRight, RotateCcw, AlertCircle, Wallet,
 } from "lucide-react";
+
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { getSocket } from "@/lib/socket";
@@ -20,7 +21,7 @@ type Status =
   | "rejected" | "expired" | "cancelled"
   | "payment" | "confirmed";
 
-export default function CheckoutPage() {
+function CheckoutPage() {
   const params = useSearchParams();
 
   const pickup    = params.get("pickup")    || "Pickup Location";
@@ -62,7 +63,13 @@ export default function CheckoutPage() {
     } catch { alert("Something went wrong"); }
     finally { setLoading(false); }
   };
-
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <CheckoutContent />
+    </Suspense>
+  );
+}
   function loadRazorpayScript() {
   return new Promise((resolve) => {
 
