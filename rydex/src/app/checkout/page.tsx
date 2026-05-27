@@ -21,7 +21,7 @@ type Status =
   | "rejected" | "expired" | "cancelled"
   | "payment" | "confirmed";
 
-function CheckoutPage() {
+function CheckoutContent() {
   const params = useSearchParams();
 
   const pickup    = params.get("pickup")    || "Pickup Location";
